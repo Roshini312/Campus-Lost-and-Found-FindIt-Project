@@ -10,3 +10,6 @@ Steps:
 2. Run setup.sql in MySQL Workbench.
 3. Edit db.properties with your MySQL password.
 4. Double-click run.bat.
+
+
+Project maintained using Git and GitHub.
