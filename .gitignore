@@ -1,0 +1,21 @@
+
+# Database credentials
+db.properties
+
+# Compiled Java files
+bin/
+*.class
+
+# Uploaded user files
+uploads/*
+
+# Backup/archive files
+*.zip
+
+# IDE files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db

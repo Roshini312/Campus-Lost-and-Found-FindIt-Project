@@ -1,0 +1,13 @@
+CAMPUS LOST & FOUND - START HERE
+
+1. Install JDK 17 or newer.
+2. Install MySQL Server 8.x and MySQL Workbench.
+3. Download MySQL Connector/J.
+4. Rename the connector JAR to:
+   mysql-connector-j.jar
+   and put it inside the lib folder.
+5. Open MySQL Workbench and run setup.sql.
+6. Open db.properties and set your MySQL password.
+7. Double-click run.bat.
+
+If Windows blocks the BAT file, right-click it -> Properties -> check Unblock -> Apply.

@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FindIt | Campus Lost & Found</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <a href="#home" class="logo">⌕ Find<span>It.</span></a>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#explore">Explore</a>
+            <a href="#how">How It Works</a>
+            <a href="#report">Report Item</a>
+        </nav>
+
+        <a href="#explore" class="nav-button">Get Started →</a>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="hero-label">YOUR CAMPUS. YOUR COMMUNITY.</p>
+
+            <h1>
+                Lost Something?<br>
+                Let's <span>Find It.</span>
+            </h1>
+
+            <p class="hero-description">
+                Discover, report and reconnect with your campus community.
+                Every lost belonging deserves a way back home.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#explore" class="primary-button">Explore Items ↗</a>
+                <a href="#report" class="secondary-button">Report an Item +</a>
+            </div>
+        </div>
+
+        <div class="hero-note">
+            <span>✦</span>
+            Find what<br>matters.
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="intro-section" id="how">
+        <div class="intro-heading">
+            <p class="section-label">01 — ABOUT FINDIT</p>
+            <h2>Lost here.<br><span>Found together.</span></h2>
+        </div>
+
+        <div class="intro-text">
+            <p>
+                College life is full of little things that matter.
+                FindIt helps students report missing belongings,
+                discover found items and reconnect owners with
+                their lost possessions.
+            </p>
+        </div>
+    </section>
+
+   
+<!-- EXPLORE ITEMS -->
+
+<section class="explore-section" id="explore">
+    <div class="explore-heading">
+        <div>
+            <p class="section-label">02 — CAMPUS COLLECTION</p>
+            <h2>Recently <span>Reported.</span></h2>
+        </div>
+
+        
+<div class="search-panel">
+    <input
+        type="text"
+        id="itemSearch"
+        placeholder="Search for an item..."
+    >
+
+    <select id="categoryFilter">
+        <option value="all">All Categories</option>
+        <option value="electronics">Electronics</option>
+        <option value="accessories">Accessories</option>
+        <option value="books">Books</option>
+        <option value="others">Others</option>
+    </select>
+
+    <button type="button" id="searchButton">Search ↗</button>
+</div>
+
+    </div>
+
+    <div class="item-grid" id="itemGrid">
+</div>
+</section>
+
+
+
+  
+<!-- REPORT SECTION -->
+<section class="report-section" id="report">
+    <div class="report-heading">
+        <p class="section-label">03 — MAKE A DIFFERENCE</p>
+        <h2>Lost Something? <span>Found Something?</span></h2>
+        <p>Help reunite lost belongings with their owners.</p>
+    </div>
+
+    <div class="report-options">
+        <div class="report-option">
+            <h3>🔍 I Lost Something</h3>
+            <p>Report an item that you have misplaced on campus.</p>
+            <button type="button" id="reportLostBtn">
+    Report Lost Item →
+</button>
+        </div>
+
+        <div class="report-option">
+            <h3>🎒 I Found Something</h3>
+            <p>Help someone recover an item you found on campus.</p>
+            <button type="button" id="reportFoundBtn">
+    Report Found Item →
+</button>
+        </div>
+    </div>
+</section>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <a href="#home" class="logo">Find<span>It.</span></a>
+        <p>Made for our campus community · 2026</p>
+        <a href="#home">Back to top ↑</a>
+    </footer>
+
+  
+
+
+<!-- ITEM DETAILS POPUP -->
+<div class="details-modal" id="detailsModal">
+    <div class="details-content">
+
+        <button class="close-modal" id="closeModal">&times;</button>
+
+        <div class="details-image">
+            <img id="modalImage" src="" alt="Item photo">
+            <span id="modalStatus"></span>
+        </div>
+
+        <div class="details-text">
+            <span id="modalCategory"></span>
+            <h2 id="modalTitle">Item Name</h2>
+            <p id="modalLocation"></p>
+            <p id="modalDescription">
+                More information about this item will appear here.
+            </p>
+
+            <button class="mark-returned-button" id="markReturnedButton">
+    Mark as Returned
+</button>
+
+<button class="modal-close-button" id="doneButton">
+    Close
+</button>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- REPORT ITEM POPUP -->
+<div class="form-modal" id="reportModal">
+    <div class="form-content">
+
+        <button class="form-close" id="closeReport">&times;</button>
+
+        <p class="section-label">FIND IT — CAMPUS PORTAL</p>
+        <h2 id="formTitle">Report an Item</h2>
+        <p class="form-subtitle">Give us a few details to help reunite an item with its owner.</p>
+
+        <form id="itemReportForm">
+
+            <label for="reporterName">Name</label>
+<input type="text" id="reporterName" placeholder="Enter your name" required>
+
+<label for="reporterEmail">Email</label>
+<input type="email" id="reporterEmail" placeholder="Enter your email" required>
+
+<label for="reporterPhone">Phone Number</label>
+<input type="tel" id="reporterPhone" placeholder="Enter 10-digit phone number"
+       pattern="[0-9]{10}" maxlength="10" required>
+
+            <label for="itemName">Item Name</label>
+            <input type="text" id="itemName" placeholder="e.g. Black Backpack" required>
+
+            <input type="hidden" id="itemType" value="LOST">
+
+            <label for="itemCategory">Category</label>
+            <select id="itemCategory" required>
+                <option value="">Select category</option>
+                <option>Electronics</option>
+                <option>Accessories</option>
+                <option>Books</option>
+                <option>Others</option>
+            </select>
+
+            <label for="itemLocation">Location</label>
+            <input type="text" id="itemLocation" placeholder="Where was it lost or found?" required>
+
+            <label for="itemDate">Date</label>
+            <input type="date" id="itemDate" required>
+
+            <label for="itemDescription">Description</label>
+            <textarea id="itemDescription" placeholder="Describe the item..." rows="3" required></textarea>
+
+            <label for="itemPhoto">Upload Photo (Optional)</label>
+            <input type="file" id="itemPhoto" accept="image/*">
+
+            <button type="submit" class="submit-report">Submit Report →</button>
+
+        </form>
+    </div>
+</div>
+
+
+<!-- SUCCESS MESSAGE POPUP -->
+<div class="success-modal" id="successModal">
+    <div class="success-content">
+        <div class="success-icon">✓</div>
+        <h2>Report Submitted!</h2>
+        <p>Your report has been received. Thank you for helping reunite lost belongings with their owners!</p>
+        <button type="button" id="successDone">Done</button>
+    </div>
+</div>
+
+<div class="success-toast" id="successToast">
+    <div class="success-icon">✓</div>
+    <div>
+        <h3 id="successTitle">Success!</h3>
+        <p id="successMessage"></p>
+    </div>
+    <button onclick="closeSuccessToast()">×</button>
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>

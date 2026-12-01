@@ -1,0 +1,33 @@
+CREATE DATABASE IF NOT EXISTS campus_lost_found;
+USE campus_lost_found;
+
+CREATE TABLE IF NOT EXISTS users (
+ user_id INT AUTO_INCREMENT PRIMARY KEY,
+ name VARCHAR(100) NOT NULL,
+ department VARCHAR(100) NOT NULL,
+ email VARCHAR(120) NOT NULL UNIQUE,
+ phone VARCHAR(20) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS items (
+ item_id INT AUTO_INCREMENT PRIMARY KEY,
+ user_id INT NOT NULL,
+ item_name VARCHAR(100) NOT NULL,
+ category VARCHAR(50) NOT NULL,
+ description VARCHAR(500),
+ location VARCHAR(150) NOT NULL,
+ report_date DATE NOT NULL,
+ type ENUM('LOST','FOUND') NOT NULL,
+ status ENUM('OPEN','MATCHED','RETURNED') NOT NULL DEFAULT 'OPEN',
+ FOREIGN KEY (user_id) REFERENCES users(user_id)
+);
+
+CREATE TABLE IF NOT EXISTS claims (
+ claim_id INT AUTO_INCREMENT PRIMARY KEY,
+ item_id INT NOT NULL,
+ claimant_id INT NOT NULL,
+ claim_date DATE NOT NULL,
+ status ENUM('PENDING','APPROVED','REJECTED') NOT NULL DEFAULT 'PENDING',
+ FOREIGN KEY (item_id) REFERENCES items(item_id),
+ FOREIGN KEY (claimant_id) REFERENCES users(user_id)
+);
